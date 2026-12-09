@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: groundwater-lvl-api
+    runtime: python
+    plan: free
+    buildCommand: pip install -r backend/requirements.txt
+    startCommand: cd backend && uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.11
+      - key: CORS_ORIGINS
+        value: http://localhost:5173,https://teja302006.github.io,https://groundwater-lvl.vercel.app
